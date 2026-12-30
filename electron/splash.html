@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>단골모아(JEJU)</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f4f7f6; --fg: #17312c; --sub: #5b716c; --accent: #1f8a78; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #111917; --fg: #e3eeeb; --sub: #93a9a4; --accent: #4cc2ac; } }
+  html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg);
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  main { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 0 24px; text-align: center; }
+  h1 { font-size: 22px; margin: 0; }
+  p { margin: 0; color: var(--sub); font-size: 14px; line-height: 1.6; }
+  .mascot { width: 96px; height: 96px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .err .mascot { display: none; }
+  .ring { width: 34px; height: 34px; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    border-top-color: var(--accent); animation: spin 0.9s linear infinite; }
+  .err .ring { display: none; }
+  .err h1 { color: #c0392b; }
+  code { font-size: 12px; word-break: break-all; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<main id="box">
+  <img class="mascot" src="splash-mascot.webp" alt="AI 도우미" draggable="false">
+  <div class="ring"></div>
+  <h1 id="title">단골모아(JEJU)를 준비하고 있어요</h1>
+  <p id="msg">처음 한 번은 파일을 읽느라 1~3분 걸릴 수 있어요. 창을 닫지 말고 기다려 주세요.</p>
+</main>
+<script>
+  // main.js 가 실패하면 주소 뒤에 ?error=…&log=… 를 붙여 다시 연다
+  const q = new URLSearchParams(location.search);
+  if (q.get('error')) {
+    document.getElementById('box').classList.add('err');
+    document.getElementById('title').textContent = '시작하지 못했습니다';
+    const msg = document.getElementById('msg');
+    msg.textContent = q.get('error');
+    if (q.get('log')) {
+      const c = document.createElement('p');
+      c.innerHTML = '로그 파일: <code></code>';
+      c.querySelector('code').textContent = q.get('log');
+      msg.after(c);
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "port": 23453,
+  "startup_timeout_sec": 420,
+  "env": {
+    "JEJU_LLM_MODE": "direct",
+    "JEJU_LLM_BASE_URL": "",
+    "JEJU_IMAGE_BASE_URL": "",
+    "JEJU_IMAGE_MODEL": "krea-2-turbo",
+    "JEJU_TTS_BASE_URL": "",
+    "JEJU_API_PROXY_URL": ""
+  },
+  "update_url": ""
+}

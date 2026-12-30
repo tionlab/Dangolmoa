@@ -1,0 +1,2 @@
+# 설치형 앱(Electron) 빌드 전용 — 서버 실행에는 필요 없다 (scripts/build_backend.* 가 따로 만든 가상환경에 설치)
+pyinstaller>=6.10,<7

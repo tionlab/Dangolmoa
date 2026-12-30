@@ -1,0 +1,17 @@
+# 단골모아(JEJU) (개발 서버) · LLM 에이전트만 허용하고 그 밖의 봇은 막습니다.
+# 이 규칙을 지키지 않는 봇은 서버(backend/server/bot_guard.py)에서 403 으로 거부합니다.
+
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+Allow: /
+
+User-agent: *
+Disallow: /

@@ -1,0 +1,54 @@
+# ─────────────────────────────────────────────────────────────
+#  본체 LLM 설정
+#  수정 후 저장하면 개발 서버(--reload)가 자동으로 다시 시작됩니다.
+# ─────────────────────────────────────────────────────────────
+
+model: gemini-3.1-flash-lite       # 기본 모델 (Gemini). 쓸 수 있는 가장 싼 모델: 100만 토큰당 입력 $0.25 · 출력 $1.50 (2026-11, 2.5-flash-lite 는 새 키에 막힘)
+fallback_model: gemini-3.5-flash-lite  # 기본 모델 호출이 실패하면 한 번 더 시도할 모델 (다음으로 싼 모델 $0.30 · $2.50)
+
+thinking:
+  include_thoughts: true           # 사고(생각) 요약을 화면에 보여줌
+  level: medium                    # minimal | low | medium | high
+
+# LLM 연결 방식
+#  direct   : backend/.env 의 GEMINI_API_KEY (또는 앱 설정 › AI 연결에서 넣은 키)로 Gemini 직접 호출 — 개발 · 센터 운영
+#  endpoint : 키를 가진 중계 서버(google-genai 호환) 경유, 앱에 키 없음. 대회 심사용 설치 파일이 이 방식을 썼다
+#  환경변수로 덮어쓰기: JEJU_LLM_MODE · JEJU_LLM_BASE_URL · JEJU_LLM_KEY(엔드포인트 키가 걸렸을 때만)
+llm:
+  mode: direct
+  base_url: ""                     # endpoint 방식일 때 중계 서버 주소
+
+max_tool_rounds: 8                 # 질문 1개당 "툴 호출 → 결과 → 다시 판단" 최대 왕복 수
+tool_timeout_sec: 60               # 툴 1개 실행 제한 시간(초)
+
+# 로그인 없는 개발 서버라서 키 남용을 막는 최소한의 제한
+limits:
+  per_ip_per_minute: 15            # IP 하나당 1분에 보낼 수 있는 질문 수
+  daily_total: 2000                # 서버 전체 하루 질문 수 상한
+
+# 기본 툴 설정
+base_tools:
+  exec_enabled: true               # bash · run_python 사용 여부 (공개 서버에서 문제 생기면 false)
+  exec_timeout_sec: 60
+  web_fetch_max_chars: 8000
+
+# 이미지 생성 모델 (D3 카드뉴스 배경) — OpenAI Images API 표준 (POST {base_url}/images/generations)
+#  제공자를 바꾸려면 여기 값을 고치거나 backend/.env(.env.image) 의 JEJU_IMAGE_BASE_URL · JEJU_IMAGE_MODEL · JEJU_IMAGE_SIZE 로 덮어쓴다.
+#  키는 여기에 적지 않는다 → JEJU_IMAGE_API_KEY (env). base_url 을 비우면 색 배경 템플릿으로만 만든다.
+image:
+  base_url: ""                          # OpenAI Images 호환 주소. OpenAI: https://api.openai.com/v1
+  model: krea-2-turbo                   # OpenAI: gpt-image-1
+  size: 864x1088                        # 4:5 카드에 맞춘 크기. OpenAI: 1024x1536
+  response_format: b64_json             # gpt-image-1 은 비워 둔다 (항상 b64_json 으로 돌려줌)
+  timeout_sec: 40                       # 툴 제한(60초) 안에 끝나게. 넘으면 색 배경으로 대신
+
+# 음성 합성 (D5 발표 영상 내레이션) — OpenAI Audio Speech 표준 (POST {base_url}/audio/speech)
+#  비우면 위 image: 의 base_url · 키(JEJU_IMAGE_API_KEY)를 그대로 쓴다 (OpenAI 호환 음성 엔드포인트, 예: VoxCPM2).
+#  키는 여기에 적지 않는다 → JEJU_TTS_API_KEY (env). 목소리는 서버에 저장된 기준 목소리라 늘 같은 목소리로 읽는다.
+tts:
+  base_url: ""                          # OpenAI: https://api.openai.com/v1
+  model: voxcpm2                        # OpenAI: gpt-4o-mini-tts
+  timeout_sec: 300                      # 쓰지 않던 모델이면 첫 문장에서 로드(약 100초)를 기다린다
+  voices:                               # 화면의 목소리 이름 → 엔드포인트 voice 값
+    여성: ref:jeju_narrator_f
+    남성: ref:jeju_narrator_m

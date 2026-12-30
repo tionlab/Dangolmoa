@@ -1,0 +1,41 @@
+/* 결과 강조 색 — 툴이 보내는 tone(good · bad · warn · info · muted)을 숫자 타일 · 카드 · 막대에 분명하게 칠한다.
+   tools.css 다음에 읽혀 덮어쓴다. 색 뜻: good 좋음(청록) · bad 주의(빨강) · warn 기회/살필 것(주황) · info 핵심 정보(파랑) · muted 참고(회색) */
+:root {
+  --t-good: var(--sea-d, #0a7d84);  --t-good-bg: #ecf8f8;  --t-good-bd: #a9dcde;
+  --t-bad: #c2410c;                 --t-bad-bg: #fff1ec;   --t-bad-bd: #f6c3ad;
+  --t-warn: #b45309;                --t-warn-bg: #fff7e8;  --t-warn-bd: #f3d2a8;
+  --t-info: #3c5fae;                --t-info-bg: #eef3fd;  --t-info-bd: #c3d3f3;
+}
+
+/* 숫자 타일: 왼쪽 색 띠 + 옅은 배경 + 숫자 색 */
+.stat.good, .stat.bad, .stat.warn, .stat.info { position: relative; overflow: hidden; }
+.stat.good::before, .stat.bad::before, .stat.warn::before, .stat.info::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+.stat.good { background: var(--t-good-bg); border-color: var(--t-good-bd); } .stat.good::before { background: var(--t-good); }
+.stat.bad  { background: var(--t-bad-bg);  border-color: var(--t-bad-bd); }  .stat.bad::before  { background: var(--t-bad); }
+.stat.warn { background: var(--t-warn-bg); border-color: var(--t-warn-bd); } .stat.warn::before { background: var(--t-warn); }
+.stat.info { background: var(--t-info-bg); border-color: var(--t-info-bd); } .stat.info::before { background: var(--t-info); }
+.stat.good .stat-value b { color: var(--t-good); }
+.stat.bad .stat-value b  { color: var(--t-bad); }
+.stat.warn .stat-value b { color: var(--t-warn); }
+.stat.info .stat-value b { color: var(--t-info); }
+.stat.muted .stat-value b { color: var(--muted); }
+.stat.good .stat-label { color: var(--t-good); } .stat.bad .stat-label { color: var(--t-bad); }
+.stat.warn .stat-label { color: var(--t-warn); } .stat.info .stat-label { color: var(--t-info); }
+
+/* 결론 카드: 배경 · 테두리 · 태그 · 제목 색 */
+.pcard.good { background: var(--t-good-bg); border-color: var(--t-good-bd); }
+.pcard.bad  { background: var(--t-bad-bg);  border-color: var(--t-bad-bd); }
+.pcard.warn { background: var(--t-warn-bg); border-color: var(--t-warn-bd); }
+.pcard.info { background: var(--t-info-bg); border-color: var(--t-info-bd); }
+.pcard.good .pcard-tag { background: var(--t-good); color: #fff; }
+.pcard.bad .pcard-tag  { background: var(--t-bad);  color: #fff; }
+.pcard.warn .pcard-tag { background: var(--t-warn); color: #fff; }
+.pcard.info .pcard-tag { background: var(--t-info); color: #fff; }
+.pcard.good .pcard-title { color: var(--t-good); } .pcard.bad .pcard-title { color: var(--t-bad); }
+.pcard.warn .pcard-title { color: var(--t-warn); } .pcard.info .pcard-title { color: var(--t-info); }
+
+/* 막대: bad · info · muted 색 추가 (good · warn 은 tools.css) */
+.bar-fill.bad { background: var(--t-bad); }
+.bar-fill.info { background: var(--t-info); }
+.bar-fill.muted { background: var(--line); }
+

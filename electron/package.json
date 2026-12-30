@@ -1,0 +1,19 @@
+{
+  "name": "jeju-store-agent",
+  "version": "1.0.0",
+  "description": "단골모아(JEJU) · 제주 소상공인 AI 도우미 (설치형: 분석은 PC 안에서, LLM · 그림 · 음성만 서버)",
+  "main": "main.js",
+  "private": true,
+  "author": "단골모아 팀",
+  "scripts": {
+    "start": "electron .",
+    "release": "cd .. && python3 scripts/release.py"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "dependencies": {
+    "tar": "^7.4.3"
+  }
+}

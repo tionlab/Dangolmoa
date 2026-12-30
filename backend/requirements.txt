@@ -1,0 +1,13 @@
+# 백엔드 패키지
+fastapi
+uvicorn[standard]
+google-genai
+pyyaml
+python-dotenv
+pandas
+openpyxl
+pypdf
+pymysql
+pillow
+holidays>=0.50
+imageio-ffmpeg>=0.5        # D5 발표 영상: 슬라이드 + 음성 → MP4 (ffmpeg 실행 파일 포함, 설치형 앱에서도 동작)

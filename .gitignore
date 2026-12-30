@@ -1,0 +1,30 @@
+backend/.env
+backend/.venv/
+backend/workspace/
+backend/data/center/*.csv
+backend/**/__pycache__/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+electron/node_modules/
+electron/dist/
+logs/
+# 설치형 앱 빌드 결과 (scripts/build_backend.* · build_electron.*) — 저장소 · 제출 zip 에 넣지 않음
+backend/dist/
+backend/build/
+backend/.venv-build/
+electron/resources/
+# 허브 원본 자료 (용량 · 재배포 제한) — data/public 의 정리본만 저장소에 둔다
+backend/data/hub/raw/
+# 배포 결과 · 앱에 넣을 파이썬 실행기 (scripts/release.sh 가 만든다)
+releases/
+electron/runtime/
+*.pyc
+.env
+*.env
+!*.env.example
+.env*
+!.env.example
+!*.env.example
+submission_out/
+docs/screens/raw/

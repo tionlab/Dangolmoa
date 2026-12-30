@@ -1,0 +1,34 @@
+/* AI 도우미 마스코트: 얼굴은 동그랗게, 전신은 비율 그대로 */
+.mascot { display: inline-block; flex-shrink: 0; line-height: 0; }
+.mascot img { display: block; }
+.mascot-face { border-radius: 50%; overflow: hidden; background: var(--sea-t); }
+.mascot-face img { width: 100%; height: 100%; object-fit: cover; }
+.mascot-body img { width: auto; max-width: 100%; }
+.mascot.bob { animation: mascot-bob 1.6s ease-in-out infinite; }
+@keyframes mascot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .mascot.bob { animation: none; } }
+
+.composer .orb:has(.mascot) { background: none; width: 34px; height: 34px; margin-bottom: 1px; }
+.turn-logo:has(.mascot) { width: 24px; height: 24px; }
+.side-status.has-face { align-items: center; }
+.side-status .ms-face { position: relative; flex-shrink: 0; }
+.side-status .ms-face .led { position: absolute; right: -1px; bottom: -1px; margin: 0; border: 2px solid var(--panel); box-sizing: content-box; }
+.hero-logo:has(.mascot) { background: none; width: auto; height: auto; }
+.chat-empty .hero-logo:has(.mascot-body) { margin-bottom: 8px; }
+
+.tchat-qrow { display: flex; align-items: flex-start; gap: 10px; }
+.tchat-qrow .tchat-q { max-width: calc(100% - 46px); }
+.tchat-qrow.wait .tchat-q { display: flex; align-items: center; gap: 8px; }
+.tchat-wait .mascot-body { margin-bottom: 2px; }
+.dash-loading.has-face { gap: 10px; }
+.mascot-empty { margin-bottom: -2px; }
+.ao-update { display: inline-flex; align-items: center; gap: 8px; }
+.dl-mascot { align-self: center; margin-bottom: 4px; }
+.cc-card .mascot-body { align-self: center; }
+@media (max-width: 560px) { .tchat-qrow .tchat-q { max-width: calc(100% - 40px); } }
+@media (max-width: 560px) {
+  .dash-hello { flex-wrap: wrap; gap: 10px 12px; }
+  .dash-hello .hero-logo .mascot, .dash-hello .hero-logo .mascot img { width: 48px !important; height: 48px !important; }
+  .dash-hello > div:not(.dash-today) { flex: 1; min-width: 0; }
+}
+.tchat-who b { word-break: keep-all; }
